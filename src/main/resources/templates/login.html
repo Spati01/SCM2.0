@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    
+   
+    <link rel="stylesheet" data-th-href="/css/login.css">
+
+</head>
+<body>
+    <div id="content">
+        <div class="grid grid-cols-12 mt-3 ">
+            <div class="col-span-4 md:col-span-2 lg:col-span-3 xl:col-span-4 "></div>
+          <div class="col-span-12 md:col-span-8 lg:col-span-6 xl:col-span-4 animated-border-form">
+          <!--Card-->
+          <div href="#" class="   block p-6 border-t-[10px] border-sky-600 bg-white rounded-xl shadow hover:bg-gray-100 dark:bg-gray-800 dark:border-sky-700 dark:hover:bg-gray-700">
+    
+    <!--Message Here-->
+    
+   <div data-th-replace="message::messagebox"></div> 
+    
+    <div class="flex justify-center items-center">
+            <animated-icons
+  src="https://animatedicons.co/get-icon?name=Individual&style=minimalistic&token=ae97ee7c-56cc-4490-90bd-ecd3fc81466e"
+  trigger="loop"
+  attributes='{"variationThumbColour":"#A4A7A9","variationName":"Gray Tone","variationNumber":3,"numberOfGroups":1,"strokeWidth":1.5,"backgroundIsGroup":true,"defaultColours":{"group-1":"#000000","background":"#4A71B2FF"}}'
+  height="100"
+  width="100"
+></animated-icons>
+           </div>
+
+           
+           
+           <h3 class="wave-text text-center">
+            <span>L</span><span>o</span><span>g</span><span>i</span><span>n</span>
+        </h3>
+        
+
+            <div class="text-red-600 text-center"  th:if="${param.error}">Invalid username and password.</div>
+            <div class="text-green-600 text-center"  th:if="${param.logout}">You have been logged out.</div>
+    
+     <!--This is my form  -->
+    
+    <form method="post" data-th-action="@{/authenticate}"   class="max-w-sm mx-auto mt-5">
+
+    
+    <!--Username   data-th-field="*{email}"-->
+    <div class="mb-3">
+        <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email</label>
+        <input type="email" id="email" name="email"  
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg
+         focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700
+          dark:border-gray-600 dark:placeholder-gray-400 dark:text-white
+           dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Jon@gmail.com" required />
+           <!-- <p
+           data-th-if="${#fields.hasErrors('email')}"
+           data-th-errors="*{email}"
+          class="text-red-600 px-1 py-2"></p> -->
+    
+          </div>
+ 
+    
+    <!--Password      data-th-field="*{password}"-->
+    
+    
+    <div class="mb-3">
+        <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password</label>
+        <input type="password" id="password" name="password"  
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg
+         focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700
+          dark:border-gray-600 dark:placeholder-gray-400 dark:text-white
+           dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="ex:-1234.." required />
+     
+<!--      
+           <p
+           data-th-if="${#fields.hasErrors('password')}"
+           data-th-errors="*{password}"
+          class="text-red-600 px-1 py-2"></p> -->
+     
+     
+          </div>
+    
+   
+   
+    
+    <!--Buttons-->
+    <div class="mb-3 flex  justify-center space-x-3">
+    
+        <button type="submit"  class="animated-border-button"><span>Login</span></button>
+    
+        <button type="reset"  class="animated-border-button" ><span>Reset</span></button>
+    
+    </div>
+    
+    </form>
+      
+    
+    <div class="social-buttons-container flex flex-col md:flex-row items-center justify-center gap-4 mt-4">
+        <!-- Google Login Button -->
+        <a data-th-href="@{'/oauth2/authorization/google'}"
+           class="flex items-center justify-center w-64 md:w-72 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-md px-4 py-2 transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+            <dotlottie-player
+                src="https://lottie.host/49763d7f-68ff-4908-9bfc-527e676c1d63/OaZNhdrj4i.lottie"
+                background="transparent"
+                speed="1"
+                style="width: 30px; height: 30px"
+                loop
+                autoplay>
+            </dotlottie-player>
+            <span class="ml-3 text-gray-800 dark:text-white font-medium">Login With Google</span>
+        </a>
+    
+        <!-- GitHub Login Button -->
+        <a data-th-href="@{'/oauth2/authorization/github'}"
+           class="flex items-center justify-center w-64 md:w-72 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-md px-4 py-2 transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+            <dotlottie-player
+                src="https://lottie.host/bbc87061-563d-4dba-8c9a-02fda9bde3f9/m3MGsrxUmA.lottie"
+                background="transparent"
+                speed="1"
+                style="width: 30px; height: 30px"
+                loop
+                autoplay>
+            </dotlottie-player>
+            <span class="ml-3 text-gray-800 dark:text-white font-medium">Login With GitHub</span>
+        </a>
+    </div>
+    
+   
+    
+    
+          </div>
+            
+    
+          </div>
+    
+    
+          </div>
+  
+  
+    </div>
+    
+    <script>
+console.log("login page Page");
+
+    </script>
+</body>
+</html>
